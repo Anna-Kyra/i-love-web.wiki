@@ -10,6 +10,7 @@ Menu:
 - Erg snel
 - Is goed voor kleine persoonlijke staties projecten
 - Kan een 100% lighthouse score voor alles hebben
+- Is goed met het maken van blogs
 
 ### Cons:
 - Probs niet echt goed met grote projecten
