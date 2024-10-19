@@ -1,12 +1,14 @@
 # 11ty framework
-Kan werken met markdown bestanden.
-Erg snel
+- Kan werken met markdown bestanden.
+- Erg snel
+- Is goed voor kleine persoonlijke staties projecten
+- Kan een 100% lighthouse score voor alles hebben
 
 ## Installeren
 Heb bij het installeren aangehouden wat er in de documentatie van 11ty staat vast gehouden.
 Hier zijn wat dingen die ik nog niet wist en hoe dit geïnstalleerd moet worden.
 
-### Snel starten 
+### Snel starten (command line)
 Om snel te starten kan je het volgende doen:
 
 ``` console
@@ -17,6 +19,10 @@ npx @11ty/eleventy --serve
 - Met `--serve` krijg je de server te zien.
 
 Hierbij wordt een _site mapje aangemaakt waar alle code die gemaakt word, word gegenereerd in gewone html en css.
+
+### Installeren
+
+
 
 ## Code opzetten
 Heb de volgende code opgezet met behulp van deze video: https://www.youtube.com/watch?v=kzf9A9tkkl4 
@@ -63,13 +69,20 @@ title: Post Title
 Als de title niet in de file genoemd is word de default gegenereerd.
 
 collections
+```json
+{
+    "layout": "layout.html",
+    "tags": "post"
+}
+```
+> in post.json document tags is een collection. 
 
 ```html
 {% for post in collections.post %}
 
 {% endfor %}
 ```
-met deze syntax kan je 
+met dit kan je 
 
 ### Bronnen
 - 11ty get started: https://www.11ty.dev/docs/ 
