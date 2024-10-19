@@ -1,8 +1,18 @@
 # 11ty framework
+Menu:
+- [Bevindingen](https://github.com/Anna-Kyra/i-love-web/wiki/Eleventy/_edit#bevindingen)
+- [Installeren](https://github.com/Anna-Kyra/i-love-web/wiki/Eleventy/_edit#installeren)
+- [Code opzetten](https://github.com/Anna-Kyra/i-love-web/wiki/Eleventy/_edit#code-opzetten)
+
+## Bevindingen
+### Pros
 - Kan werken met markdown bestanden.
 - Erg snel
 - Is goed voor kleine persoonlijke staties projecten
 - Kan een 100% lighthouse score voor alles hebben
+
+### Cons:
+- Probs niet echt goed met grote projecten
 
 ## Installeren
 Heb bij het installeren aangehouden wat er in de documentatie van 11ty staat vast gehouden.
@@ -23,21 +33,26 @@ Hierbij wordt een _site mapje aangemaakt waar alle code die gemaakt word, word g
 ### Echt installeren
 
 ```console
-npm init -y
+ npm init -y
 ```
 > installeert een nieuw package.json bestand
+
 > met -y wordt alles met ja beantwoord.
 
+```console
+ npm install @11ty/eleventy
+```
+> installeert node_modules _**!zorg ervoor dat in de .gitignore node_modules aanstaand anders kan het niet gepushed worden door de grote.**_
 
-
+> installeert 11ty
 
 ## Code opzetten
 Heb de volgende code opgezet met behulp van deze video: https://www.youtube.com/watch?v=kzf9A9tkkl4 
 
-
 ### layout template
 In de _includes map een nieuwe file met layout.html zetten <br>
 Om een code te refereren kan je de volgende code gebruiken:
+
 ```HTML
 ---
 layout: layout.html
