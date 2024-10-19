@@ -20,7 +20,14 @@ npx @11ty/eleventy --serve
 
 Hierbij wordt een _site mapje aangemaakt waar alle code die gemaakt word, word gegenereerd in gewone html en css.
 
-### Installeren
+### Echt installeren
+
+```console
+npm init -y
+```
+> installeert een nieuw package.json bestand
+> met -y wordt alles met ja beantwoord.
+
 
 
 
