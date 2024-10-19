@@ -1,2 +1,76 @@
+# 11ty framework
 Kan werken met markdown bestanden.
 Erg snel
+
+## Installeren
+Heb bij het installeren aangehouden wat er in de documentatie van 11ty staat vast gehouden.
+Hier zijn wat dingen die ik nog niet wist en hoe dit geïnstalleerd moet worden.
+
+### Snel starten 
+Om snel te starten kan je het volgende doen:
+
+``` console
+npx @11ty/eleventy --serve
+```
+
+- `npx` is een command line (cli) tool die node.js packages uitvoert zonder die lokaal te installeren.
+- Met `--serve` krijg je de server te zien.
+
+Hierbij wordt een _site mapje aangemaakt waar alle code die gemaakt word, word gegenereerd in gewone html en css.
+
+## Code opzetten
+Heb de volgende code opgezet met behulp van deze video: https://www.youtube.com/watch?v=kzf9A9tkkl4 
+
+
+### layout template
+In de _includes map een nieuwe file met layout.html zetten <br>
+Om een code te refereren kan je de volgende code gebruiken:
+```HTML
+---
+layout: layout.html
+---
+```
+Dus hierbij is de layout.html uit de _include map in de main index.html gezet als partial.
+
+### Hoe code hierin te stoppen
+```HTML
+{{ content }}
+```
+Met content kan je dan de code van de andere files regeren hierin. Lijkt op `</slot>` in svelte.
+
+### layout refereren
+```JSON
+{
+    "layout": "layout.html"
+}
+```
+Als je dit in een map gooit, krijgen alle files in deze map de layout.html als template.
+
+### Referen met default
+
+```HTML
+{{ title | default: "My blog" }}
+```
+> In de layout.html file
+
+```HTML
+---
+title: Post Title
+---
+```
+> In de post file
+
+Als de title niet in de file genoemd is word de default gegenereerd.
+
+collections
+
+```html
+{% for post in collections.post %}
+
+{% endfor %}
+```
+met deze syntax kan je 
+
+### Bronnen
+- 11ty get started: https://www.11ty.dev/docs/ 
+- Blog voorbeeld: https://www.youtube.com/watch?v=kzf9A9tkkl4
