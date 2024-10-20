@@ -10,6 +10,13 @@ Menu:
 <summary> Notities voor mezelf </summary>
 
 - Om hard reload te laten werken in 11ty moet er een volledige html skelet aanwezig zijn. Dus ! tab hebben.
+- Met collections kan je groepen maken die je later kan oproepen bijvoorbeeld post. Je kan ook meerdere maken dan doe je `"tags": ["post", "featured"] bijvoorbeeld. Deze groep namen kan je zelf verzinnen.
+```JSON
+{
+    "layout": "layout.njk",
+    "tags": "post"
+}
+```
 
 ### Liquid
 11ty maakt gebruik van liquid dat een template language is voor dynamische websites. 
