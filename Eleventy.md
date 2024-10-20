@@ -4,6 +4,35 @@ Menu:
 - [Installeren](https://github.com/Anna-Kyra/i-love-web/wiki/Eleventy/_edit#installeren)
 - [Code opzetten](https://github.com/Anna-Kyra/i-love-web/wiki/Eleventy/_edit#code-opzetten)
 
+
+## Notities
+<details>
+<summary> Notities voor mezelf </summary>
+
+- Om hard reload te laten werken in 11ty moet er een volledige html skelet aanwezig zijn. Dus ! tab hebben.
+
+### Liquid
+11ty maakt gebruik van liquid dat een template language is voor dynamische websites. 
+
+- Het is erg bedoelt voor het gebruik van templates.
+- `{{ variabele }}` variabelen worden zo genoemd, en die kan je in de front matter opschrijven om dit dynamisch te maken.
+- `{{ content }}` is het zelfde als `</slot>` in svelte. Hier komt dus de overige data in die de layout gebruiken waar deze syntax is geschreven.
+- Kan filters gebruiken `{{ name | makeUppercase }}` de laatste is een filter.
+- - Filters zijn er om de output van het template te veranderen.
+
+### Front matter
+11ty documentatie: https://www.11ty.dev/docs/data-frontmatter/
+- In de front matter zit alle dynamische die op die pagina te zien is.
+- Front matter moet boven in het .html, .md, .njk, etc. bestand staan anders werkt het niet.
+- Kan blijkbaar ook in json, js geschreven worden, moet je achter de streepjes zetten.
+
+Bronnen:
+- Kevin Powell tutorial: https://www.youtube.com/watch?v=4wD00RT6d-g&list=PLwhCq3ZFGOGgZDg_pnVh15gUfYqWnlWRs
+- 11ty blog tutorial: https://www.youtube.com/watch?v=kzf9A9tkkl4
+- Frontmatter, 11ty documentatie: https://www.11ty.dev/docs/data-frontmatter/
+
+</details>
+
 ## Bevindingen
 ### Pros
 - Kan werken met markdown bestanden.
@@ -14,6 +43,10 @@ Menu:
 
 ### Cons:
 - Probs niet echt goed met grote projecten
+
+
+
+
 
 ## Installeren
 Heb bij het installeren aangehouden wat er in de documentatie van 11ty staat vast gehouden.
