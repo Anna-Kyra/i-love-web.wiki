@@ -83,6 +83,12 @@ Hierbij wordt een _site mapje aangemaakt waar alle code die gemaakt word, word g
 ## Code opzetten 0.1
 Heb de volgende code opgezet met behulp van deze video: https://www.youtube.com/watch?v=kzf9A9tkkl4 
 
+Begin commit: 
+Eind commit: 
+
+<details>
+<summary> Hier is wat ik heb geleerd </summary>
+
 ### layout template (front matter)
 In de _includes map een nieuwe file met layout.html zetten <br>
 Om een code te refereren kan je de volgende code gebruiken:
@@ -143,6 +149,8 @@ met dit kan je
 ### Bronnen
 - 11ty get started: https://www.11ty.dev/docs/ 
 - Blog voorbeeld: https://www.youtube.com/watch?v=kzf9A9tkkl4
+
+</details>
 
 ## Code opzetten 2.0
 Code opzetten met behulp van de Kevin Powell video: https://www.youtube.com/watch?v=4wD00RT6d-g&list=PLwhCq3ZFGOGgZDg_pnVh15gUfYqWnlWRs
