@@ -15,10 +15,14 @@ Menu:
 11ty maakt gebruik van liquid dat een template language is voor dynamische websites. 
 
 - Het is erg bedoelt voor het gebruik van templates.
+- Volgens mij zet 11ty gewone html files om in liquid files, want dat staat in de console tussen haakjes.
 - `{{ variabele }}` variabelen worden zo genoemd, en die kan je in de front matter opschrijven om dit dynamisch te maken.
 - `{{ content }}` is het zelfde als `</slot>` in svelte. Hier komt dus de overige data in die de layout gebruiken waar deze syntax is geschreven.
 - Kan filters gebruiken `{{ name | makeUppercase }}` de laatste is een filter.
 - - Filters zijn er om de output van het template te veranderen.
+
+### Nunjucks
+- lijkt heel erg op liquid files, maar met nunjucks kan je meer mee.
 
 ### Front matter
 11ty documentatie: https://www.11ty.dev/docs/data-frontmatter/
@@ -83,8 +87,8 @@ Hierbij wordt een _site mapje aangemaakt waar alle code die gemaakt word, word g
 ## Code opzetten 0.1
 Heb de volgende code opgezet met behulp van deze video: https://www.youtube.com/watch?v=kzf9A9tkkl4 
 
-Begin commit: 
-Eind commit: 
+Commit: [Begin 11ty](https://github.com/Anna-Kyra/11ty-framework/commit/3ab3770c64973c952e863cf6a71a251f9f2c3ac5)
+> In de commits schrijf ik ook op wat ik heb gedaan en wat mijn bevindingen zijn.
 
 <details>
 <summary> Hier is wat ik heb geleerd </summary>
@@ -156,3 +160,12 @@ met dit kan je
 Code opzetten met behulp van de Kevin Powell video: https://www.youtube.com/watch?v=4wD00RT6d-g&list=PLwhCq3ZFGOGgZDg_pnVh15gUfYqWnlWRs
 
 
+## Bronnen
+### Tutorials
+> Tutorials die ik heb gevolgd.
+- Kevin Powell tutorial: https://www.youtube.com/watch?v=4wD00RT6d-g&list=PLwhCq3ZFGOGgZDg_pnVh15gUfYqWnlWRs
+- 11ty blog tutorial: https://www.youtube.com/watch?v=kzf9A9tkkl4
+
+### Documentatie
+- Getting started, 11ty docs: https://www.11ty.dev/docs/
+- Frontmatter, 11ty docs: https://www.11ty.dev/docs/data-frontmatter/
