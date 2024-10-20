@@ -176,3 +176,4 @@ Code opzetten met behulp van de Kevin Powell video: https://www.youtube.com/watc
 ### Documentatie
 - Getting started, 11ty docs: https://www.11ty.dev/docs/
 - Frontmatter, 11ty docs: https://www.11ty.dev/docs/data-frontmatter/
+- Contentful met 11ty, Contentful docs: https://www.contentful.com/blog/integrating-contentful-with-eleventy-create-static-sites/
