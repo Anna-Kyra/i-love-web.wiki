@@ -45,5 +45,11 @@ proberen of de netflify plugin wel werkt
 
 </details>
 
+## Netlify
+<img width="1680" alt="Scherm­afbeelding 2024-10-21 om 16 32 08" src="https://github.com/user-attachments/assets/91adaa6f-5dbe-41fc-8633-a7a26c026b2a">
+
+! Niet vergeten om de env file tokens in netlify te zetten bij de environment deployments!!!
+
+
 ### Bronnen
 Contentful met 11ty, Contentful docs: https://www.contentful.com/blog/integrating-contentful-with-eleventy-create-static-sites/
