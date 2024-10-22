@@ -1,5 +1,12 @@
 ## Leervragen
+### Sprint 15
+#### Code: 
+- [ ] Wil database/headless CMS beter snappen 
+> Wil voor men portfolio het framework 11ty gebruiken en de gratis CMS van Netlify gebruiken om hiermee zelf te kunnen oefenen.
 
+#### Persoonlijk
+- [ ] Wil dat men zelfbeeld vaker wat positiever wordt.
+- [ ] Weten wat ik moet doen en waar ik moet zoeken als ik alles ff niet meer weet.
 
 ## Schets je ontwikkeling
 ### Waar zie ik mijzelf over een jaar?
