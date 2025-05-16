@@ -49,3 +49,18 @@ State werkt niet alleen met reassignments zoals hierboven, maar ook met mutation
 	}
 ```
 > zo schrijf je het korter op met push()
+
+### Derived state
+Volgens mij is de $derived eens soort const van de $state af. Dus de $state kan de value veranderen maar de $derived blijft het zelfde, maar veranderd van de $state af dus hij veranderd wel, maar in de variabelen wordt er niet iets zelf veranderd. 
+
+```js
+	let numbers = $state([1, 2, 3, 4]);
+	let total = $derived(numbers.reduce((total, numbers) => total + numbers, 0));
+
+	function addNumber() {
+		numbers.push(numbers.length + 1);
+	}
+```
+> voorbeeld van een $derived totaal van $state numbers
+
+
