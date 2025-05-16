@@ -29,7 +29,7 @@
 		count += 1
 	}
 ```
-> Om variabelen enzo te kunnen veranderen moet je default getal in een $state(0) staan.
+> Om variabelen enzo te kunnen veranderen moet je default getal in een `$state(0)` staan.
 
 ### Deep state
 State werkt niet alleen met reassignments zoals hierboven, maar ook met mutations.
@@ -51,7 +51,7 @@ State werkt niet alleen met reassignments zoals hierboven, maar ook met mutation
 > zo schrijf je het korter op met push()
 
 ### Derived state
-Volgens mij is de $derived eens soort const van de $state af. Dus de $state kan de value veranderen maar de $derived blijft het zelfde, maar veranderd van de $state af dus hij veranderd wel, maar in de variabelen wordt er niet iets zelf veranderd. 
+Volgens mij is de `$derived` eens soort const van de `$state` af. Dus de $state kan de value veranderen maar de `$derived` blijft het zelfde, maar veranderd van de `$state` af dus hij veranderd wel, maar in de variabelen wordt er niet iets zelf veranderd. 
 
 ```js
 	let numbers = $state([1, 2, 3, 4]);
@@ -61,6 +61,38 @@ Volgens mij is de $derived eens soort const van de $state af. Dus de $state kan 
 		numbers.push(numbers.length + 1);
 	}
 ```
-> voorbeeld van een $derived totaal van $state numbers
+> voorbeeld van een `$derived` totaal van $state numbers
+
+### Inspecting state 
+```js
+console.log($state.snapshot(numbers));
+```
+> Als je een variabelen die reactive is met $state wilt console.log doen, werkt dat niet omdat die niet weet wat die moet ophalen.
+Je moet hiervoor een `$state.snapshot(..)` gebruiken, dan kan je het wel zien.
 
 
+```js
+	let numbers = $state([1, 2, 3, 4]);
+	let total = $derived(numbers.reduce((t, n) => t + n, 0));
+
+	function addNumber() {
+		numbers.push(numbers.length + 1);
+	}
+	$inspect(numbers)
+```
+> Je kan het ook sneller met `$inspect` doen ipv console.log, dit moet dan wel uit de function staan
+
+> ![image](https://github.com/user-attachments/assets/6a69867a-3c11-4c08-856f-247b9e36c0b1)
+
+>Met $inspect krijg je ook de initial en de geupdate versie aangegeven.
+
+```js
+$inspect(numbers).with(console.trace)
+```
+> Je kan ook wat je ophaalt customizen. Hier is een voorbeeld daarvan^^
+
+### Effect
+State is alleen reactive als iets react to it, anders is het gewoon een variabele.
+
+Het gene dat react dat noem je een effect. 
+!! Het is niet goed om `$effect` te gebruiken of vaak te gebruiken. Het is beter om de side effects in een event handler te zetten
