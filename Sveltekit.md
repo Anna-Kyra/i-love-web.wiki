@@ -96,3 +96,34 @@ State is alleen reactive als iets react to it, anders is het gewoon een variabel
 
 Het gene dat react dat noem je een effect. 
 !! Het is niet goed om `$effect` te gebruiken of vaak te gebruiken. Het is beter om de side effects in een event handler te zetten
+
+```html
+<script>
+	let elapsed = $state(0);
+	let interval = $state(1000);
+
+	$effect(() => {
+		setInterval(() => {
+			elapsed += 1
+		}, interval)
+	})
+</script>
+
+<button onclick={() => interval /= 2}>speed up</button>
+<button onclick={() => interval *= 2}>slow down</button>
+
+<p>elapsed: {elapsed}</p>
+```
+> als de speed up button wordt gedrukt dan speed de elapsed vaker. er is nog geen return dus de slow down button werkt niet, want er moet een cleanup function worden gebruikt.
+```js
+	$effect(() => {
+		const id = setInterval(() => {
+			elapsed += 1
+		}, interval)
+
+		return () => {
+			clearInterval(id)
+		}
+	})
+```
+> met de return function dan wordt de function gecleaned
