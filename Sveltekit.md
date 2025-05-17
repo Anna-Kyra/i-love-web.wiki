@@ -131,3 +131,52 @@ Het gene dat react dat noem je een effect.
 > met de return function dan wordt de function gecleaned
 
 **Universal reactivity:**
+Je kan alleen `$state` gebruiken in .svelte files en niet in gewone .js files.
+
+### Props
+**Declaring props:**
+```html
+<script>
+	import Nested from './Nested.svelte';
+</script>
+
+<Nested answer={42} />
+```
+```html
+<script>
+	let { answer } = $props();
+</script>
+
+<p>The answer is {answer}</p>
+```
+> dus als je data wil geven aan de kinderen moet je `$props()` gebruiken. In svelte 4 was dat <slot />
+
+**Default values:**
+```js
+	let { answer = 'iets' } = $props();
+```
+> zo voeg je een default toe
+
+**Spread props:**
+```html
+<PackageInfo {...pkg}/>
+```
+> Dis is het zelfde als:
+```html
+<PackageInfo
+	version={pkg.version}
+	description={pkg.description}
+	website={pkg.website}
+/>
+```
+> Dit maar dan korter geschreven, dit noem je een spread props
+```js
+	const pkg = {
+		name: 'svelte',
+		version: 5,
+		description: 'blazing fast',
+		website: 'https://svelte.dev'
+	};
+```
+> Dit is wat er in de tekst als properties is geschreven
+
