@@ -1,6 +1,7 @@
 ## Svelte tutorials
 
-### Your first component
+### Introduction
+**Your first component:**
 ```html
 <script>
 	let name = 'Anna-Kyra'
@@ -10,7 +11,7 @@
 ```
 > Je kan zo variabelen geven
 
-### HTML tags
+**HTML tags:**
 ```html
 <script>
 	let string = `this string contains some <strong>HTML!!!</strong>`;
@@ -20,7 +21,8 @@
 ```
 > Als je een markdown/richtext hebt moet je een {@html ...} gebruiken om geen < of > te hebben in je text.
 
-### State
+### Reactivity
+**State:**
 ```js
 	let count = $state(0);
 
@@ -31,7 +33,7 @@
 ```
 > Om variabelen enzo te kunnen veranderen moet je default getal in een `$state(0)` staan.
 
-### Deep state
+**Deep state:**
 State werkt niet alleen met reassignments zoals hierboven, maar ook met mutations.
 ```js
 	let numbers = $state([1, 2, 3, 4]);
@@ -50,7 +52,7 @@ State werkt niet alleen met reassignments zoals hierboven, maar ook met mutation
 ```
 > zo schrijf je het korter op met push()
 
-### Derived state
+**Derived state:**
 Volgens mij is de `$derived` eens soort const van de `$state` af. Dus de $state kan de value veranderen maar de `$derived` blijft het zelfde, maar veranderd van de `$state` af dus hij veranderd wel, maar in de variabelen wordt er niet iets zelf veranderd. 
 
 ```js
@@ -63,7 +65,7 @@ Volgens mij is de `$derived` eens soort const van de `$state` af. Dus de $state 
 ```
 > voorbeeld van een `$derived` totaal van $state numbers
 
-### Inspecting state 
+**Inspecting state:**
 ```js
 console.log($state.snapshot(numbers));
 ```
@@ -91,7 +93,7 @@ $inspect(numbers).with(console.trace)
 ```
 > Je kan ook wat je ophaalt customizen. Hier is een voorbeeld daarvan^^
 
-### Effect
+**Effect:**
 State is alleen reactive als iets react to it, anders is het gewoon een variabele.
 
 Het gene dat react dat noem je een effect. 
@@ -127,3 +129,5 @@ Het gene dat react dat noem je een effect.
 	})
 ```
 > met de return function dan wordt de function gecleaned
+
+**Universal reactivity:**
