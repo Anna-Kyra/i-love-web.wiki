@@ -212,4 +212,42 @@ Net als bij javascript heeft een if block ook een else block:
 ```
 > zo kan je een esle if block gebruiken voor meer stappen.
 
+**Each blocks:**
+```html
+	{#each colors as color}
+		<button
+			style="background: {color}"
+			aria-label={color}
+			aria-current={selected === color}
+			onclick={() => selected = color}
+			></button>
+	{/each}
+```
+> dit is een voorbeeld van hoe jee een for each block gebruikt.
+```html
+	{#each colors as color, i}
+		<button
+			style="background: {color}"
+			aria-label={color}
+			aria-current={selected === color}
+			onclick={() => selected = color}
+			>{i + 1}</button>
+	{/each}
+```
+> Je kan hierbij ook de index mee geven dan ziet het er zo uit:
+> ![image](https://github.com/user-attachments/assets/4f3f458e-4b83-4984-98d7-befef368fa3e)
 
+**Keyed each blocks:**
+Als iets een constant is in een component en het werkt mee met een dynamic $prop als je ze wilt clearen/deleten dan blijft de constant op de zelfde plaatst staan/ het veranderd. 
+Hiervoor kan je de const een $derived maken, omdat dat het antwoord is net als bij de vorige oefening.
+```js 
+const emoji = $derived(emojis[name]);
+```
+> Hierbij remove je de laatste en update je de rest.
+
+Omdat het in een for each loop zit is het beter om de hele eerste component. Dit doe je met behulp van een unique key.
+```html
+{#each things as thing (thing.id)}
+	<Thing name={thing.name} />
+{/each}
+```
