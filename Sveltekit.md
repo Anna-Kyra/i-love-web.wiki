@@ -251,3 +251,57 @@ Omdat het in een for each loop zit is het beter om de hele eerste component. Dit
 	<Thing name={thing.name} />
 {/each}
 ```
+
+**Await blocks:**
+```html
+{#await promise}
+	<p>...rolling</p>
+{:then number}
+	<p>you rolled a {number}</p>
+{:catch error}
+	<p>{error.message}</p>
+{/await}
+```
+> Als je moet wachten op data kan je een loading state maken op deze manier. de awiat is de loading state, de then is wat je meebrengt als de functie is uitgevoerd, de catch is als er een error ontstaat.
+
+```html
+{#await promise then number}
+ <p>je gooit een {number}</p>
+{/await}
+```
+> Als je weet dat er geen error komt met de code en je geen loading state hoeft kan je het ook op deze manier doen^^
+
+### Events
+**DOM events:**
+Je kan luisteren naar elke DOM event (zoals click of pointermove) met en `on<name>` function:
+```html
+<script>
+	let m = $state({ x: 0, y: 0 });
+
+	function onpointermove(event) {
+		m.x = event.clientX;
+		m.y = event.clientY;
+	}
+</script>
+
+<div onpointermove={onpointermove}>
+	The pointer is at {Math.round(m.x)} x {Math.round(m.y)}
+</div>
+```
+> dus je kan de functie zo meegeven aan het element
+
+`{onpointermove}`
+> Kan ook zo geschreven worden als het dezelfde naam heeft
+
+**Inline handlers:**
+```html
+<div onpointermove={(event) => {
+		m.x = event.clientX;
+		m.y = event.clientY;
+	}}>
+	The pointer is at {Math.round(m.x)} x {Math.round(m.y)}
+</div>
+```
+> Je kan ook event handlers inline plaatsen ipv in het script
+
+
