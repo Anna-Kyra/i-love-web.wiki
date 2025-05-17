@@ -180,3 +180,36 @@ Je kan alleen `$state` gebruiken in .svelte files en niet in gewone .js files.
 ```
 > Dit is wat er in de tekst als properties is geschreven
 
+### Logic
+**If blocks:**
+```html
+{#if count > 10}
+	<p>{count} is greater than 10</p>
+{/if}
+```
+> Zo kan je if blocks in html met svelte gebruiken
+
+**Else blocks:**
+Net als bij javascript heeft een if block ook een else block:
+```html
+{#if count > 10}
+	<p>{count} is greater than 10</p>
+{:else}
+	<p>{count} is between 0 and 10</p>
+{/if}
+```
+> `{#...}` opens een blokc, `{/...}` sluit een block en `{:...}` contineus een block.
+
+**Else-if blocks:**
+```html
+{#if count > 10}
+	<p>{count} is greater than 10</p>
+{:else if count < 5}
+	<p> {count} is less than 5 </p>
+{:else}
+	<p>{count} is between 5 and 10</p>
+{/if}
+```
+> zo kan je een esle if block gebruiken voor meer stappen.
+
+
