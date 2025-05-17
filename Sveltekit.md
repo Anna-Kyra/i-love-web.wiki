@@ -304,4 +304,41 @@ Je kan luisteren naar elke DOM event (zoals click of pointermove) met en `on<nam
 ```
 > Je kan ook event handlers inline plaatsen ipv in het script
 
+**Capturing:**
+Event bubbling: als je een event listener op de parent element zet en de user klikt op de child element
+Bubbling: Eerst roept het de child uit wat zijn function is een het bubbelt verder naar de parent. Dus de child eerst dan de parent.
 
+```html
+<div onkeydown={(e) => alert(`<div> ${e.key}`)} role="presentation">
+	<input onkeydown={(e) => alert(`<input> ${e.key}`)} />
+</div>
+```
+> Met deze functie krijg je eerst een alert van de input (child) en daarna van de div (parent) via het bubble patroon.
+Als je het andersom wilt hebben moet je capture achter de event name scrijven:
+
+```html
+<div onkeydown={(e) => alert(`<div> ${e.key}`)} role="presentation">
+	<input onkeydown={(e) => alert(`<input> ${e.key}`)} />
+</div>
+```
+> Nu krijg je eerder een alert van de parent en daarna de child
+
+**Component events:**
+Je kan event handlers geven voor components zoals elke andere prop.
+```html
+<script>
+	let { increment, decrement } = $props();
+</script>
+
+<button onclick={decrement}>-1</button>
+<button onclick={increment}>+1</button>
+```
+> Dit in de component
+
+```html
+<Stepper 
+	increment={() => value +=1}
+	decrement={() => value -= 1}
+/>
+```
+> Zo geef je het mee
