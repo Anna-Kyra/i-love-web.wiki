@@ -706,3 +706,18 @@ Als je al deze boxen in een for each loop bv wilt adden of removen dan krijg je 
 <div transition:slide|global>
 ```
 > Als je de transition op global zet dan interact de transition met elke block dat de transition containt.
+
+**Key blocks:**
+Een key block detroyed en recreate hun content wanneer een expression verandert.
+```html
+{#key i}
+	<p in:typewriter={{ speed: 10 }}>
+		{messages[i] || ''}
+	</p>
+{/key}
+```
+> Dus wanneer de index van de message veranderd played de `typewriter` transition van de `transition.js`
+
+## Advanced Svelte
+### Advanced reactivity
+**Raw state:**
