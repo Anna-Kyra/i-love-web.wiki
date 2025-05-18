@@ -609,4 +609,53 @@ $effect(() => {
 ```
 > Met alleen de trapFocus is het niet echt trapped in het menu dat je alleen door het menu kan tabben maar nu kan je overaly doorheen tabben. Met deze effect function zorgt ervoor dat je als je door het menu doorheen bent getabbed dat je weer terug naar het begin van het menu gaat.
 
+**Adding Parameters:**
+Tippy is een handige library waarmee je makkelijk een tooltip kan maken: https://atomiks.github.io/tippyjs/
+
+import tippy from 'tippy.js';
+> Zo importeer je hem in svelte
+
+```js
+	function tooltip(node, fn) {
+		$effect(() => {
+			const tooltip = tippy(node, fn());
+
+			return tooltip.destroy;
+		});
+	}
+```
+```html
+<button use:tooltip={() => ({ content })}>
+```
+> Je kan de tooltip zo gebruiken als je dynamische content wilt gebruiken in de tooltip
+
+### Transitions
+```js
+import { fade } from 'svelte/transition'
+```
+```html
+<p transition:fade>
+```
+> Als elements uit de DOM weggaan of weer terug komen kan je makkelijk een transition aan toevoegen op deze manier.
+
+**Adding parameters:**
+```js
+import { fly } from 'svelte/transition';
+```
+```html
+<p transition:fly={{ y: 200, duration: 2000 }}>
+```
+> Je kan ook parameters meegeven aan de transition. Hierbij is de transition reversible en stopt en start die waar op dat moment is ipv dat die z'n animatie af moet maken, of dat die weer naar het begin gaat.
+
+**In and out:**
+```js
+import { fade, fly } from 'svelte/transition';
+```
+```html
+	<p in:fly={{ y: 200, duration: 2000 }} out:fade>
+```
+> Je kan het ook een in en out transition geven met verschillende soorten transitions.
+!! Hierbij is de transition niet in reversed maar gaat alleen maar 1 kant op...wat logisch is want je vuurt hem maar 1 keer.
+
+**Custom CSS transitions:**
 
