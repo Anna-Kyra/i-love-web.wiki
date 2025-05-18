@@ -721,3 +721,32 @@ Een key block detroyed en recreate hun content wanneer een expression verandert.
 ## Advanced Svelte
 ### Advanced reactivity
 **Raw state:**
+Dit gaat een beetje verder in bij de deeply reactive %state() (wanneer je een array gebruikt bijvoorbeeld). Dit zorgt ervoor dat die wat die niet meer gebruikt verwijderd?
+Soms wil je dat niet. soms change je geen individual property of het is belangrijk dat je het referentie materiaal bewaard.
+Hiervoor gebruik je raw state instead:
+```js
+let data = $state.raw(poll())
+```
+> Dus je maakt de s$state property raw van. 
+!! mtating van raw state heeft geen direct effect. Vaake is het niet goed om non-reactive state te muteren.
+
+**Reactive classes:**
+JS classes kunnen ook reactive zijn in Svelte. 
+``js
+class Box {
+		width = $state(0);
+		height = $state(0);
+		area = $derived(box.width * box.height);
+
+		constructor(width, height) {
+			this.width = width;
+			this.height = height;
+		}
+
+		embiggen(amount) {
+			this.width += amount;
+			this.height += amount;
+		}
+	}
+```
+> Voorbeeld van een class die reactive is.
