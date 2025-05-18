@@ -854,5 +854,97 @@ Snippets zijn een beetje zelfde als components, maar dan in hetzelfde file
 ```
 > De `#snippet` is een soort van for each loop en de `@render` tag is de data die de snippet meekrijgt.
 
+**Passing snippets to components:**
+Je kan snippets ook door components halen
+```html
+<FilteredList
+	data={colors}
+	field="name"
+	{header}
+	{row}
+></FilteredList>
 
-		
+{#snippet header()}
+	<header>
+		<span class="color"></span>
+		<span class="name">name</span>
+		<span class="hex">hex</span>
+		<span class="rgb">rgb</span>
+		<span class="hsl">hsl</span>
+	</header>
+```
+> Dit zit in de app.html output 
+```js
+	let { data, field, header, row } = $props();
+```
+```html
+	<div class="header">
+		{@render header()}
+	</div>
+```
+> In de components render je de snippet dan mee.
+
+**Implicit snippet props:**
+Je kan ook snippets in een component zetten, dan hoef je het ook niet extra mee te geven:
+
+```html
+<FilteredList data={colors} field="name">
+	{#snippet header()}
+		<header>
+			<span class="color"></span>
+			<span class="name">name</span>
+			<span class="hex">hex</span>
+			<span class="rgb">rgb</span>
+			<span class="hsl">hsl</span>
+		</header>
+	{/snippet}
+
+	{#snippet row(d)}
+		<div class="row">
+			<span class="color" style="background-color: {d.hex}"></span>
+			<span class="name">{d.name}</span>
+			<span class="hex">{d.hex}</span>
+			<span class="rgb">{d.rgb}</span>
+			<span class="hsl">{d.hsl}</span>
+		</div>
+	{/snippet}
+</FilteredList>
+```
+> Dus minder regels heb je nodig op deze manier.
+
+Omdat header geen parameters heeft (data ergens anders vandaan) hoeft het niet in een snippet en wordt als een children snippet gezien.
+```html
+<FilteredList data={colors} field="name">
+		<header>
+			<span class="color"></span>
+			<span class="name">name</span>
+			<span class="hex">hex</span>
+			<span class="rgb">rgb</span>
+			<span class="hsl">hsl</span>
+		</header>
+	
+	{#snippet row(d)}
+		<div class="row">
+			<span class="color" style="background-color: {d.hex}"></span>
+			<span class="name">{d.name}</span>
+			<span class="hex">{d.hex}</span>
+			<span class="rgb">{d.rgb}</span>
+			<span class="hsl">{d.hsl}</span>
+		</div>
+	{/snippet}
+</FilteredList>
+```
+> Dit is dan de output van de component in app.svelte
+
+```js
+	let { data, field, children, row } = $props();
+```
+```html
+	<div class="header">
+		{@render children()}
+	</div>
+```
+> De header moet je dan als children meegeven.
+
+### Motion
+**Tweened values:**
