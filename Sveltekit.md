@@ -836,3 +836,23 @@ export let count = writable(0);
 Stores gebruik je meer voor gedeelde status tussen componenten en complexe of externe datastructuren (bijv. fetch-cache).
 
 ### Reusing content
+**Snippets and render tags:**
+Snippets zijn een beetje zelfde als components, maar dan in hetzelfde file
+```html
+		{#snippet monkey(emoji, description)}
+			<tr>
+				<td>{emoji}</td>
+				<td>{description}</td>
+				<td>\u{emoji.charCodeAt(0).toString(16)}\u{emoji.charCodeAt(1).toString(16)}</td>
+				<td>&amp#{emoji.codePointAt(0)}</td>
+			</tr>
+		{/snippet}
+
+		{@render monkey('🙈', 'see no evil')}
+		{@render monkey('🙉', 'hear no evil')}
+                {@render monkey('🙊', 'speak no evil')}
+```
+> De `#snippet` is een soort van for each loop en de `@render` tag is de data die de snippet meekrijgt.
+
+
+		
