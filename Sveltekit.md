@@ -1111,4 +1111,13 @@ Je kan ook de `clientWidth`, `clientheight`, `offsetWidth` en `offsetheight` mee
 > De `ResizeObserver` wordt dan automatisch geupdate door Svelte
 
 #### **This:**
+Je kan een bind:this element 
+```js
+	let canvas
+```
+```html
+<canvas bind:this={canvas} width={32} height={32}></canvas>
+```
+> De this verwijst op de html tag
 
+#### Component bindings:
