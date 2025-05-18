@@ -490,3 +490,90 @@ Als je meerdere radio boxes of checkboxes hebt als input dat kan je ook een bind
 > Om meerdere dingen te kunnen kiezen kan je `<select multiple>` gebruiken. !! Hierbij moet je wel shift of ctrl gebruiken om meer te kunnen selecteren
 
 **Textarea inputs:**
+```html
+<script>
+	import { marked } from 'marked';
+
+	let value = $state(`Some words are *italic*, some are **bold**\n\n- lists\n- are\n- cool`);
+</script>
+
+<textarea bind:value={value}></textarea>
+```
+> Bij textareas werkt het ook bij de value
+```html
+<textarea bind:value></textarea>
+```
+> Als de namen hetzelfde zijn dan kan je het ook schrijven
+
+### Classes and styles
+**The class attribute:**
+```html
+	<button
+		class="card {flipped ? 'flipped' : ''}"
+		onclick={() => flipped = !flipped}
+	>
+```
+> Met een class kan je een if statement maken op een button
+
+Dit kan je ook korter opschrijven. Svelte maakt het mogenlijk om een object of array te passen converten naar een string (iemand die clsx op git heeft dat mogenlijk gemaakt).
+
+```html
+	<button
+		class={["card", {flipped}]}
+		onclick={() => flipped = !flipped}
+	>
+```
+> Op deze manier wordt de `"card"` class altijd meegenomen en als de `{flipped}` class true is wordt die ook meegenomen. 
+!! Het is nu een array dus moet in de [] haakjes. In de haakjes bij card als je spatie doet kan je meerdere default classes meegeven.
+
+**The style directive:**
+
+```html
+<button
+	class="card"
+	style="transform: {flipped ? 'rotateY(0)' : ''}; --bg-1: palegoldenrod; --bg-2: black; --bg-3: goldenrod"
+	onclick={() => flipped = !flipped}
+>
+```
+> Als je meerdere styles meegeeft inline kan dat minder overzichtelijk eruit zien.
+
+```html
+<button
+	class="card"
+	style:transform={flipped ? 'rotateY(0)' : ''}
+	style:--bg-1="palegoldenrod"
+	style:--bg-2="black"
+	style:--bg-3="goldenrod"
+	onclick={() => flipped = !flipped}
+>
+```
+> Met Svelte kan je de inline style attribute zo onderelkaar zetten
+
+**Component styles:**
+```html
+	.boxes :global(.box:nth-child(1)) {
+		background-color: red;
+	}
+```
+> zo gebruik je `:global` maar niet gebruiken want dat veranderd alles door de global en is het niet meer alleen voor de component style.
+
+```css
+	.box {
+		background-color: var(--color, #ddd);
+	}
+```
+> Je kan css properties gebruiken door components heen. (je kan ook een default meegeven aan de css property)
+
+```html
+	<Box --color="red"/>
+```
+> Op deze manier geef je het mee aan de component als output in bijvoorbeeld de app.svelte.
+
+```html
+<svelte-css-wrapper style="display: contents; --color: red;">
+	<!-- contents -->
+</svelte-css-wrapper>
+```
+> Zo werkt het dan achter de schermen
+
+### Actions
