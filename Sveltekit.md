@@ -2,7 +2,7 @@
 
 ## Basic Svelte
 ### Introduction
-**Your first component:**
+#### **Your first component:**
 ```html
 <script>
 	let name = 'Anna-Kyra'
@@ -12,7 +12,7 @@
 ```
 > Je kan zo variabelen geven
 
-**HTML tags:**
+#### **HTML tags:**
 ```html
 <script>
 	let string = `this string contains some <strong>HTML!!!</strong>`;
@@ -23,7 +23,7 @@
 > Als je een markdown/richtext hebt moet je een {@html ...} gebruiken om geen < of > te hebben in je text.
 
 ### Reactivity
-**State:**
+#### **State:**
 ```js
 	let count = $state(0);
 
@@ -34,7 +34,7 @@
 ```
 > Om variabelen enzo te kunnen veranderen moet je default getal in een `$state(0)` staan.
 
-**Deep state:**
+#### **Deep state:**
 State werkt niet alleen met reassignments zoals hierboven, maar ook met mutations.
 ```js
 	let numbers = $state([1, 2, 3, 4]);
@@ -53,7 +53,7 @@ State werkt niet alleen met reassignments zoals hierboven, maar ook met mutation
 ```
 > zo schrijf je het korter op met push()
 
-**Derived state:**
+#### **Derived state:**
 Volgens mij is de `$derived` eens soort const van de `$state` af. Dus de $state kan de value veranderen maar de `$derived` blijft het zelfde, maar veranderd van de `$state` af dus hij veranderd wel, maar in de variabelen wordt er niet iets zelf veranderd. 
 
 ```js
@@ -66,7 +66,7 @@ Volgens mij is de `$derived` eens soort const van de `$state` af. Dus de $state 
 ```
 > voorbeeld van een `$derived` totaal van $state numbers
 
-**Inspecting state:**
+#### **Inspecting state:**
 ```js
 console.log($state.snapshot(numbers));
 ```
@@ -94,7 +94,7 @@ $inspect(numbers).with(console.trace)
 ```
 > Je kan ook wat je ophaalt customizen. Hier is een voorbeeld daarvan^^
 
-**Effect:**
+#### **Effect:**
 State is alleen reactive als iets react to it, anders is het gewoon een variabele.
 
 Het gene dat react dat noem je een effect. 
@@ -131,11 +131,11 @@ Het gene dat react dat noem je een effect.
 ```
 > met de return function dan wordt de function gecleaned
 
-**Universal reactivity:**
+#### **Universal reactivity:**
 Je kan alleen `$state` gebruiken in .svelte files en niet in gewone .js files.
 
 ### Props
-**Declaring props:**
+#### **Declaring props:**
 ```html
 <script>
 	import Nested from './Nested.svelte';
@@ -158,7 +158,7 @@ Je kan alleen `$state` gebruiken in .svelte files en niet in gewone .js files.
 ```
 > zo voeg je een default toe
 
-**Spread props:**
+#### **Spread props:**
 ```html
 <PackageInfo {...pkg}/>
 ```
@@ -182,7 +182,7 @@ Je kan alleen `$state` gebruiken in .svelte files en niet in gewone .js files.
 > Dit is wat er in de tekst als properties is geschreven
 
 ### Logic
-**If blocks:**
+#### **If blocks:**
 ```html
 {#if count > 10}
 	<p>{count} is greater than 10</p>
@@ -190,7 +190,7 @@ Je kan alleen `$state` gebruiken in .svelte files en niet in gewone .js files.
 ```
 > Zo kan je if blocks in html met svelte gebruiken
 
-**Else blocks:**
+#### **Else blocks:**
 Net als bij javascript heeft een if block ook een else block:
 ```html
 {#if count > 10}
@@ -201,7 +201,7 @@ Net als bij javascript heeft een if block ook een else block:
 ```
 > `{#...}` opens een blokc, `{/...}` sluit een block en `{:...}` contineus een block.
 
-**Else-if blocks:**
+#### **Else-if blocks:**
 ```html
 {#if count > 10}
 	<p>{count} is greater than 10</p>
@@ -213,7 +213,7 @@ Net als bij javascript heeft een if block ook een else block:
 ```
 > zo kan je een esle if block gebruiken voor meer stappen.
 
-**Each blocks:**
+#### **Each blocks:**
 ```html
 	{#each colors as color}
 		<button
@@ -238,7 +238,7 @@ Net als bij javascript heeft een if block ook een else block:
 > Je kan hierbij ook de index mee geven dan ziet het er zo uit:
 > ![image](https://github.com/user-attachments/assets/4f3f458e-4b83-4984-98d7-befef368fa3e)
 
-**Keyed each blocks:**
+#### **Keyed each blocks:**
 Als iets een constant is in een component en het werkt mee met een dynamic $prop als je ze wilt clearen/deleten dan blijft de constant op de zelfde plaatst staan/ het veranderd. 
 Hiervoor kan je de const een $derived maken, omdat dat het antwoord is net als bij de vorige oefening.
 ```js 
@@ -253,7 +253,7 @@ Omdat het in een for each loop zit is het beter om de hele eerste component. Dit
 {/each}
 ```
 
-**Await blocks:**
+#### **Await blocks:**
 ```html
 {#await promise}
 	<p>...rolling</p>
@@ -273,7 +273,7 @@ Omdat het in een for each loop zit is het beter om de hele eerste component. Dit
 > Als je weet dat er geen error komt met de code en je geen loading state hoeft kan je het ook op deze manier doen^^
 
 ### Events
-**DOM events:**
+#### **DOM events:**
 Je kan luisteren naar elke DOM event (zoals click of pointermove) met en `on<name>` function:
 ```html
 <script>
@@ -294,7 +294,7 @@ Je kan luisteren naar elke DOM event (zoals click of pointermove) met en `on<nam
 `{onpointermove}`
 > Kan ook zo geschreven worden als het dezelfde naam heeft
 
-**Inline handlers:**
+#### **Inline handlers:**
 ```html
 <div onpointermove={(event) => {
 		m.x = event.clientX;
@@ -305,7 +305,7 @@ Je kan luisteren naar elke DOM event (zoals click of pointermove) met en `on<nam
 ```
 > Je kan ook event handlers inline plaatsen ipv in het script
 
-**Capturing:**
+#### **Capturing:**
 Event bubbling: als je een event listener op de parent element zet en de user klikt op de child element
 Bubbling: Eerst roept het de child uit wat zijn function is een het bubbelt verder naar de parent. Dus de child eerst dan de parent.
 
@@ -324,7 +324,7 @@ Als je het andersom wilt hebben moet je capture achter de event name scrijven:
 ```
 > Nu krijg je eerder een alert van de parent en daarna de child
 
-**Component events:**
+#### **Component events:**
 Je kan event handlers geven voor components zoals elke andere prop.
 ```html
 <script>
@@ -344,7 +344,7 @@ Je kan event handlers geven voor components zoals elke andere prop.
 ```
 > Zo geef je het mee
 
-**Spreading events:**
+#### **Spreading events:**
 Je kan eventhandlers ook mee geven als een spread event handler in het component. 
 ```html
 <script>
@@ -375,7 +375,7 @@ Je kan eventhandlers ook mee geven als een spread event handler in het component
 > Dit zit in de app.svelte en hier wordt de functie meegegeven die in het component als $props wordt meegenomen. Dus de functie wordt in de app.svelte gedaan en omdat de props in de component gespread is hoef je bij dee let props niet aan te geven wat je meeneemt. Dus het gebruikt van {honk} wordt automatisch gedaan.
 
 ### Bindings
-**Text inputs:**
+#### **Text inputs:**
 De data flow van Svelte is van boven naar beneden. Hierbij wordt bedoelt dat een parent properties kan zetten op een child component en niet andersom. 
 Soms wil je die regel verbreken.
 ```html
@@ -389,7 +389,7 @@ Soms wil je die regel verbreken.
 ```
 > Met `bind:` kan je dat veranderen. Dit maakt de attribute van de element interactive. Omdat de name variable een `$state` heeft kan het default woord 'world' veranderd worden, is dynamisch.
 
-**Numeric inputs:**
+#### **Numeric inputs:**
 ```html
 <script>
 	let a = $state(1);
@@ -410,7 +410,7 @@ Soms wil je die regel verbreken.
 ```
 > hierbij is nog een voorbeeld om bind: te gaan gebruiken. Dus `bind:` werkt als je een variable die reactive dus een `$state()` hebt waarmee je wilt interacten. Bijvoorbeeld met een input veld. Dus `bind:` heeft een variabelen in zig die moet reageren met het element waar het attribute in zit.
 
-**Checkbox inputs:**
+#### **Checkbox inputs:**
 ```html
 <script>
 	let yes = $state(false);
@@ -420,7 +420,7 @@ Soms wil je die regel verbreken.
 ```
 > Checkbox is een boolean en dat zit niet bij de value atttribute maar bij de checked attribute. Dus hier is de checked attribute dynamisch en moet worden gebind om met de yes met een $state(false) te interacten.
 
-**Select bindings:**
+#### **Select bindings:**
 ```html
 	<select
 		bind:value={selected}
@@ -438,7 +438,7 @@ Soms wil je die regel verbreken.
 ```
 > je kan met een event handler ook zo een if/else statement maken!!
 
-**Group inputs:**
+#### **Group inputs:**
 Als je meerdere radio boxes of checkboxes hebt als input dat kan je ook een bind:group maken.
 ```html
 		<input
@@ -464,7 +464,7 @@ Als je meerdere radio boxes of checkboxes hebt als input dat kan je ook een bind
 ```
 > dit is de output daarvan
 
-**Selected multiple:**
+#### **Selected multiple:**
 ```html
 {#each ['cookies and cream', 'mint choc chip', 'raspberry ripple'] as flavour}
 	<label>
@@ -490,7 +490,7 @@ Als je meerdere radio boxes of checkboxes hebt als input dat kan je ook een bind
 ```
 > Om meerdere dingen te kunnen kiezen kan je `<select multiple>` gebruiken. !! Hierbij moet je wel shift of ctrl gebruiken om meer te kunnen selecteren
 
-**Textarea inputs:**
+#### **Textarea inputs:**
 ```html
 <script>
 	import { marked } from 'marked';
@@ -507,7 +507,7 @@ Als je meerdere radio boxes of checkboxes hebt als input dat kan je ook een bind
 > Als de namen hetzelfde zijn dan kan je het ook schrijven
 
 ### Classes and styles
-**The class attribute:**
+#### **The class attribute:**
 ```html
 	<button
 		class="card {flipped ? 'flipped' : ''}"
@@ -527,7 +527,7 @@ Dit kan je ook korter opschrijven. Svelte maakt het mogenlijk om een object of a
 > Op deze manier wordt de `"card"` class altijd meegenomen en als de `{flipped}` class true is wordt die ook meegenomen. 
 !! Het is nu een array dus moet in de [] haakjes. In de haakjes bij card als je spatie doet kan je meerdere default classes meegeven.
 
-**The style directive:**
+#### **The style directive:**
 
 ```html
 <button
@@ -550,7 +550,7 @@ Dit kan je ook korter opschrijven. Svelte maakt het mogenlijk om een object of a
 ```
 > Met Svelte kan je de inline style attribute zo onderelkaar zetten
 
-**Component styles:**
+#### **Component styles:**
 ```html
 	.boxes :global(.box:nth-child(1)) {
 		background-color: red;
@@ -578,6 +578,7 @@ Dit kan je ook korter opschrijven. Svelte maakt het mogenlijk om een object of a
 > Zo werkt het dan achter de schermen
 
 ### Actions
+#### **The use derived:**
 Actions zijn handig voor de volgende dingen voor de element:
 - Interfacing met third-party libararies
 - lazy-loaded images
@@ -609,7 +610,7 @@ $effect(() => {
 ```
 > Met alleen de trapFocus is het niet echt trapped in het menu dat je alleen door het menu kan tabben maar nu kan je overaly doorheen tabben. Met deze effect function zorgt ervoor dat je als je door het menu doorheen bent getabbed dat je weer terug naar het begin van het menu gaat.
 
-**Adding Parameters:**
+#### **Adding Parameters:**
 Tippy is een handige library waarmee je makkelijk een tooltip kan maken: https://atomiks.github.io/tippyjs/
 
 import tippy from 'tippy.js';
@@ -630,6 +631,7 @@ import tippy from 'tippy.js';
 > Je kan de tooltip zo gebruiken als je dynamische content wilt gebruiken in de tooltip
 
 ### Transitions
+#### **The transition directive**
 ```js
 import { fade } from 'svelte/transition'
 ```
@@ -638,7 +640,7 @@ import { fade } from 'svelte/transition'
 ```
 > Als elements uit de DOM weggaan of weer terug komen kan je makkelijk een transition aan toevoegen op deze manier.
 
-**Adding parameters:**
+#### **Adding parameters:**
 ```js
 import { fly } from 'svelte/transition';
 ```
@@ -647,7 +649,7 @@ import { fly } from 'svelte/transition';
 ```
 > Je kan ook parameters meegeven aan de transition. Hierbij is de transition reversible en stopt en start die waar op dat moment is ipv dat die z'n animatie af moet maken, of dat die weer naar het begin gaat.
 
-**In and out:**
+#### **In and out:**
 ```js
 import { fade, fly } from 'svelte/transition';
 ```
@@ -657,7 +659,7 @@ import { fade, fly } from 'svelte/transition';
 > Je kan het ook een in en out transition geven met verschillende soorten transitions.
 !! Hierbij is de transition niet in reversed maar gaat alleen maar 1 kant op...wat logisch is want je vuurt hem maar 1 keer.
 
-**Custom CSS transitions:**
+#### **Custom CSS transitions:**
 In de `svelte/transition` module zijn een paar built-in transitions gemaakt die je kan gebruiken, maar je kan ook je custom css transitions maken!!
 
 Dit zijn de dingen die je met de function kan veranderen:
@@ -667,7 +669,7 @@ Dit zijn de dingen die je met de function kan veranderen:
 * `css `— a `(t, u) => css` function, where `u === 1 - t`
 * `tick `— a `(t, u) => {...}` function that has some effect on the node
 
-**Custom JS transitions:**
+#### **Custom JS transitions:**
 Je moet ervoor zorgen om CSS te gebruiken bij transitions, maar soms kan je bepaalde transition niet alleen met css krijgen, zoals:
 ```js
 	const text = node.textContent;
@@ -683,7 +685,7 @@ Je moet ervoor zorgen om CSS te gebruiken bij transitions, maar soms kan je bepa
 ```
 > Hiermee kan je ervoor zorgen dat de text als een typewriter word weergeven.
 
-**Transition events:**
+#### **Transition events:**
 Tis handig om te weten wanneer een transition eindigt of start
 ```js
 let status = $state('waiting...');
@@ -699,7 +701,7 @@ let status = $state('waiting...');
 ```
 > Op deze manier kan je de status variable veranderen waneer de transition is gestart of is afgelopen. Ook kan je zien als de intro start/eindigt en de outro start/eindigt.
 
-**Globel transitions:**
+#### **Globel transitions:**
 De transition component werkt alleen als het direct op de box wordt geinteract, bijvoorbeeld als je de individuele box add of remove.
 Als je al deze boxen in een for each loop bv wilt adden of removen dan krijg je die transitie niet. Dit komt omdat de transition bij default op local zit.
 ```html
@@ -707,7 +709,7 @@ Als je al deze boxen in een for each loop bv wilt adden of removen dan krijg je 
 ```
 > Als je de transition op global zet dan interact de transition met elke block dat de transition containt.
 
-**Key blocks:**
+#### **Key blocks:**
 Een key block detroyed en recreate hun content wanneer een expression verandert.
 ```html
 {#key i}
@@ -720,7 +722,7 @@ Een key block detroyed en recreate hun content wanneer een expression verandert.
 
 ## Advanced Svelte
 ### Advanced reactivity
-**Raw state:**
+#### **Raw state:**
 Dit gaat een beetje verder in bij de deeply reactive %state() (wanneer je een array gebruikt bijvoorbeeld). Dit zorgt ervoor dat die wat die niet meer gebruikt verwijderd?
 Soms wil je dat niet. soms change je geen individual property of het is belangrijk dat je het referentie materiaal bewaard.
 Hiervoor gebruik je raw state instead:
@@ -733,7 +735,7 @@ let data = $state.raw(poll())
 Bij $state.raw worden wijzigingen alleen gedetecteerd als je de hele variabele opnieuw toewijst.
 $state.raw gebruik je als je de volledige controle wilt over wanneer de UI wordt bijgewerkt. 
 
-**Reactive classes:**
+#### **Reactive classes:**
 JS classes kunnen ook reactive zijn in Svelte. 
 ```js
 class Box {
@@ -756,7 +758,7 @@ class Box {
 
 Naast `$state` en `$derived` kan je ook `$state.raw` en `$derived.by` gebruiken.
 
-**Getters and setters:**
+#### **Getters and setters:**
 Je kan getting en setters gebruiken in svelte. Je moet wel eerst wat je bijvoorbeeld een max waarde wilt maken het naar een private property maken dat doe je met een #.
 
 Getters: word aangeroepen wanneer je een eigenschap leest
@@ -803,7 +805,7 @@ Setters: word aangeroepen wanneer je een eigenschap wilt wijzigen.
 ```
 > Voorbeeld van hoe je getters en setters gebruikt^^
 
-**Reactive built-ins:**
+#### **Reactive built-ins:**
 Je kan in Svelte reactive classes gebruuiken die built in zitten zoals, `Map`, `Set`, `Date`, `URL` en `URLSearchParams`
 
 ```js
@@ -813,7 +815,7 @@ Je kan in Svelte reactive classes gebruuiken die built in zitten zoals, `Map`, `
 ```
 > Met dit kan je een date gebruiken die vanzelf veranderd
 
-**Stores:**
+#### **Stores:**
 In plaats van het gebruiken van Svelte 5 runes kan je ook stores gebruiken.
 
 ```js
@@ -836,7 +838,7 @@ export let count = writable(0);
 Stores gebruik je meer voor gedeelde status tussen componenten en complexe of externe datastructuren (bijv. fetch-cache).
 
 ### Reusing content
-**Snippets and render tags:**
+#### **Snippets and render tags:**
 Snippets zijn een beetje zelfde als components, maar dan in hetzelfde file
 ```html
 		{#snippet monkey(emoji, description)}
@@ -854,7 +856,7 @@ Snippets zijn een beetje zelfde als components, maar dan in hetzelfde file
 ```
 > De `#snippet` is een soort van for each loop en de `@render` tag is de data die de snippet meekrijgt.
 
-**Passing snippets to components:**
+#### **Passing snippets to components:**
 Je kan snippets ook door components halen
 ```html
 <FilteredList
@@ -884,7 +886,7 @@ Je kan snippets ook door components halen
 ```
 > In de components render je de snippet dan mee.
 
-**Implicit snippet props:**
+#### **Implicit snippet props:**
 Je kan ook snippets in een component zetten, dan hoef je het ook niet extra mee te geven:
 
 ```html
@@ -947,7 +949,7 @@ Omdat header geen parameters heeft (data ergens anders vandaan) hoeft het niet i
 > De header moet je dan als children meegeven.
 
 ### Motion
-**Tweened values:**
+#### **Tweened values:**
 Je kan tween gebruiken van svelte (werkt niet als js uit staat). Werkt als een soort transition animatie.
 
 ```js
@@ -974,7 +976,7 @@ Je kan tween gebruiken van svelte (werkt niet als js uit staat). Werkt als een s
 ```
 > Dit is om wat easing toe te voegen
 
-**Springs:**
+#### **Springs:**
 Spring is een alternative class van Tween. Het werkt beter wanneer iets super veel veranderd, zoals een custom muis.
 ```js
 	import { Spring } from 'svelte/motion';
@@ -1013,7 +1015,7 @@ Spring is een alternative class van Tween. Het werkt beter wanneer iets super ve
 ```
 > Je kan de stiffness en damping ook meegeven
 
-**Contenteditable bindings:**
+#### **Contenteditable bindings:**
 Je kan ook elements met een [conenteditable](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/contenteditable) attribute binden met `bind:innerHTML={}`
 
 ```html
@@ -1034,7 +1036,7 @@ Je kan ook elements met een [conenteditable](https://developer.mozilla.org/en-US
 </style>
 ```
 
-**Each block bindings:**
+#### **Each block bindings:**
 ```html
 		{#each todos as todo}
 			<li class={{ done: todo.done }}>
@@ -1053,7 +1055,7 @@ Je kan ook elements met een [conenteditable](https://developer.mozilla.org/en-US
 ```
 > Je kan ook properties binden in een for each block.
 
-**Media elements:**
+#### **Media elements:**
 Je kan audio en video properties nbinden om het makkelijker te maken om een UI hiervoor te maken.
 
 ```html
@@ -1078,6 +1080,8 @@ Dit is alles wat je kan binden met een audio en video element:
 * `ended `— boolean
 * `readyState `— number between (and including) 0 and 4
 
+<br>
+
 * `currentTime `— the current position of the playhead, in seconds
 * `playbackRate `— speed up or slow down (`1` is ‘normal’)
 * `paused `— this one should be self-explanatory
@@ -1086,7 +1090,7 @@ Dit is alles wat je kan binden met een audio en video element:
 
 !! videos hebben ook een `videoWidth` en `videoHeight` die je kan binden
 
-**Dimensions:**
+#### **Dimensions:**
 Je kan ook de `clientWidth`, `clientheight`, `offsetWidth` en `offsetheight` meegeven aan de bindings:
 
 ```html
@@ -1106,4 +1110,5 @@ Je kan ook de `clientWidth`, `clientheight`, `offsetWidth` en `offsetheight` mee
 ```
 > De `ResizeObserver` wordt dan automatisch geupdate door Svelte
 
-**This:**
+#### **This:**
+
