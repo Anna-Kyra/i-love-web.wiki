@@ -730,9 +730,12 @@ let data = $state.raw(poll())
 > Dus je maakt de s$state property raw van. 
 !! mtating van raw state heeft geen direct effect. Vaake is het niet goed om non-reactive state te muteren.
 
+Bij $state.raw worden wijzigingen alleen gedetecteerd als je de hele variabele opnieuw toewijst.
+$state.raw gebruik je als je de volledige controle wilt over wanneer de UI wordt bijgewerkt. 
+
 **Reactive classes:**
 JS classes kunnen ook reactive zijn in Svelte. 
-``js
+```js
 class Box {
 		width = $state(0);
 		height = $state(0);
@@ -750,3 +753,85 @@ class Box {
 	}
 ```
 > Voorbeeld van een class die reactive is.
+
+Naast `$state` en `$derived` kan je ook `$state.raw` en `$derived.by` gebruiken.
+
+**Getters and setters:**
+Je kan getting en setters gebruiken in svelte. Je moet wel eerst wat je bijvoorbeeld een max waarde wilt maken het naar een private property maken dat doe je met een #.
+
+Getters: word aangeroepen wanneer je een eigenschap leest
+Setters: word aangeroepen wanneer je een eigenschap wilt wijzigen.
+
+```html
+<script>
+	const MAX_SIZE = 200;
+
+	class Box {
+		#width = $state(0);
+		#height = $state(0);
+		area = $derived(this.width * this.height);
+
+		constructor(width, height) {
+			this.#width = width;
+			this.#height = height;
+		}
+
+		get width() {
+			return this.#width
+		}
+
+		get height() {
+			return this.#height
+		}
+
+		set width(value) {
+			this.#width = Math.max(0, Math.min(MAX_SIZE, value))
+		}
+
+		set height(value) {
+			this.#height = Math.max(0, Math.min(MAX_SIZE, value))
+		}
+
+		embiggen(amount) {
+			this.width += amount;
+			this.height += amount;
+		}
+	}
+
+	const box = new Box(100, 100);
+</script>
+```
+> Voorbeeld van hoe je getters en setters gebruikt^^
+
+**Reactive built-ins:**
+Je kan in Svelte reactive classes gebruuiken die built in zitten zoals, `Map`, `Set`, `Date`, `URL` en `URLSearchParams`
+
+```js
+	import { SvelteDate } from 'svelte/reactivity';
+
+	let date = new SvelteDate();
+```
+> Met dit kan je een date gebruiken die vanzelf veranderd
+
+**Stores:**
+In plaats van het gebruiken van Svelte 5 runes kan je ook stores gebruiken.
+
+```js
+import { writable } from 'svelte/store'
+export let count = writable(0);
+```
+> Zo maak je een store aan
+
+!! Met een store hoef je niet in een .svelte.js file te werken, maar dit kan gewoon in een .js file gedaan worden.
+
+<script>
+	import { count } from './shared.js';
+</script>
+
+<button onclick={() => {$count += 1}}>
+	clicks: {$count}
+</button>
+> Dit is hoe je de store toepast in de output. Het is reactive dus er moet een $ voor staan.
+
+Stores gebruik je meer voor gedeelde status tussen componenten en complexe of externe datastructuren (bijv. fetch-cache).
+
