@@ -658,4 +658,51 @@ import { fade, fly } from 'svelte/transition';
 !! Hierbij is de transition niet in reversed maar gaat alleen maar 1 kant op...wat logisch is want je vuurt hem maar 1 keer.
 
 **Custom CSS transitions:**
+In de `svelte/transition` module zijn een paar built-in transitions gemaakt die je kan gebruiken, maar je kan ook je custom css transitions maken!!
 
+Dit zijn de dingen die je met de function kan veranderen:
+* `delay `— milliseconds before the transition begins
+* `duration `— length of the transition in milliseconds
+* `easing `— a `p => t` easing function (see the chapter on [tweening](https://svelte.dev/tutorial/svelte/tweens))
+* `css `— a `(t, u) => css` function, where `u === 1 - t`
+* `tick `— a `(t, u) => {...}` function that has some effect on the node
+
+**Custom JS transitions:**
+Je moet ervoor zorgen om CSS te gebruiken bij transitions, maar soms kan je bepaalde transition niet alleen met css krijgen, zoals:
+```js
+	const text = node.textContent;
+	const duration = text.length / (speed * 0.01);
+
+	return {
+		duration,
+		tick: (t) => {
+			const i = Math.trunc(text.length * t);
+			node.textContent = text.slice(0, i);
+		}
+	};
+```
+> Hiermee kan je ervoor zorgen dat de text als een typewriter word weergeven.
+
+**Transition events:**
+Tis handig om te weten wanneer een transition eindigt of start
+```js
+let status = $state('waiting...');
+```
+```html
+	<p
+		transition:fly={{ y: 200, duration: 2000 }}
+		onintrostart={() => status = 'intro started'}
+		onoutrostart={() => status = 'outro started'}
+		onintroend={() => status = 'intro ended'}
+		onoutroend={() => status = 'outro ended'}
+	>
+```
+> Op deze manier kan je de status variable veranderen waneer de transition is gestart of is afgelopen. Ook kan je zien als de intro start/eindigt en de outro start/eindigt.
+
+**Globel transitions:**
+De transition component werkt alleen als het direct op de box wordt geinteract, bijvoorbeeld als je de individuele box add of remove.
+Als je al deze boxen in een for each loop bv wilt adden of removen dan krijg je die transitie niet. Dit komt omdat de transition bij default op local zit.
+```html
+<div transition:slide|global>
+```
+> Als je de transition op global zet dan interact de transition met elke block dat de transition containt.
