@@ -1121,3 +1121,34 @@ Je kan een bind:this element
 > De this verwijst op de html tag
 
 #### Component bindings:
+Je kan ook component props binden ipv alleen properties van DOM elements
+```js
+	let { value= $bindable(''), onsubmit } = $props();
+```
+> Dit is in de component
+
+```html
+<Keypad bind:value={pin} {onsubmit} />
+```
+> hierbij is de output weergegeven in de app.svelte. Dus nu is de bind niet weergegeven in de app.svelte script, maar in de component script
+
+#### **Binding to component instances:**
+Je kan ook `bind:this` gebruiken bij component elements. 
+```js
+	export function clear() {
+		context.clearRect(0, 0, canvas.width, canvas.height);
+	}
+```
+> Dit is dan in de component te zien
+
+```js
+	let canvas;
+```
+```html
+	<Canvas bind:this={canvas} color={selected} size={size} />
+```
+> Dit is in de app.svelte, dus dan bind je het component canvas als canvas variable
+
+### Advanced transitions
+#### Deferred transitions
+Svelte heeft ook dat je transitions kan defer zodat de 
