@@ -1,5 +1,6 @@
 ## Svelte tutorials
 
+## Basic Svelte
 ### Introduction
 **Your first component:**
 ```html
@@ -577,3 +578,35 @@ Dit kan je ook korter opschrijven. Svelte maakt het mogenlijk om een object of a
 > Zo werkt het dan achter de schermen
 
 ### Actions
+Actions zijn handig voor de volgende dingen voor de element:
+- Interfacing met third-party libararies
+- lazy-loaded images
+- Tooltips
+- Toevoegen van custom event handlers
+
+Je kan trapfocus gebruiken voor bijvoorbeeld een menu waarin je verder moet tabben wanneer er meer opties zijn. 
+
+```js
+import { trapFocus } from './actions.svelte.js'
+```
+
+```html
+<div class="menu"  use:trapFocus>
+```
+
+> Deze is ook echt makkelijk, je hoeft alleen de trapFocus te installeren en use:trapFocus in je parent tag te zetten ✨
+
+```js
+$effect(() => {
+		focusable()[0]?.focus();
+		node.addEventListener('keydown', handleKeydown);
+
+		return () => {
+			node.removeEventListener('keydown', handleKeydown);
+			previous?.focus();
+		};
+	});
+```
+> Met alleen de trapFocus is het niet echt trapped in het menu dat je alleen door het menu kan tabben maar nu kan je overaly doorheen tabben. Met deze effect function zorgt ervoor dat je als je door het menu doorheen bent getabbed dat je weer terug naar het begin van het menu gaat.
+
+
