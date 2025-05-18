@@ -835,3 +835,4 @@ export let count = writable(0);
 
 Stores gebruik je meer voor gedeelde status tussen componenten en complexe of externe datastructuren (bijv. fetch-cache).
 
+### Reusing content
