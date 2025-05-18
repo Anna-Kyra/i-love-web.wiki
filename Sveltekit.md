@@ -948,3 +948,162 @@ Omdat header geen parameters heeft (data ergens anders vandaan) hoeft het niet i
 
 ### Motion
 **Tweened values:**
+Je kan tween gebruiken van svelte (werkt niet als js uit staat). Werkt als een soort transition animatie.
+
+```js
+	import { Tween } from 'svelte/motion';
+
+	let progress = new Tween(0);
+```
+```html
+<progress value={progress.current}></progress>
+
+<button onclick={() => (progress.target = 0)}>
+	0%
+</button>
+```
+> Zo kan je tween gebruiken :)
+
+```js
+	import { cubicOut } from 'svelte/easing'
+	
+	let progress = new Tween(0, {
+		duration: 400,
+		easing: cubicOut
+	});
+```
+> Dit is om wat easing toe te voegen
+
+**Springs:**
+Spring is een alternative class van Tween. Het werkt beter wanneer iets super veel veranderd, zoals een custom muis.
+```js
+	import { Spring } from 'svelte/motion';
+
+	let coords = new Spring({ x: 50, y: 50 });
+	let size = new Spring(10);
+```
+> Zo importeer je hem en geef je hem weer.
+
+```html
+<svg
+	onmousemove={(e) => {
+		coords.target = { x: e.clientX, y: e.clientY };
+	}}
+	onmousedown={() => (size.target = 30)}
+	onmouseup={() => (size.target = 10)}
+	role="presentation"
+>
+```
+> Net als bij tween heeft de spring ook een writable target property (wat verandert van plek, wat momtion heeft, input van verandering) en een current (wat veranderd moet worden). De svg moet een target krijgen want daar zit de mousemove event in wat data krijgt hoe het verandert.
+
+```html
+<circle
+	cx={coords.current.x}
+	cy={coords.current.y}
+	r={size.current}
+></circle>
+```
+> Circle is degenen die de animatie moet krijgen, daarom heeft het een current.
+
+```js
+	let coords = new Spring({ x: 50, y: 50 }, {
+		stiffness: 0.1,
+		damping: 0.25
+	});
+```
+> Je kan de stiffness en damping ook meegeven
+
+**Contenteditable bindings:**
+Je kan ook elements met een [conenteditable](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/contenteditable) attribute binden met `bind:innerHTML={}`
+
+```html
+<script>
+	let html = $state('<p>Write some text!</p>');
+</script>
+
+<div bind:innerHTML={html} contenteditable></div>
+
+<pre>{html}</pre>
+
+<style>
+	[contenteditable] {
+		padding: 0.5em;
+		border: 1px solid #eee;
+		border-radius: 4px;
+	}
+</style>
+```
+
+**Each block bindings:**
+```html
+		{#each todos as todo}
+			<li class={{ done: todo.done }}>
+				<input
+					type="checkbox"
+					bind:checked={todo.done}
+				/>
+
+				<input
+					type="text"
+					placeholder="What needs to be done?"
+					bind:value={todo.text}
+				/>
+			</li>
+		{/each}
+```
+> Je kan ook properties binden in een for each block.
+
+**Media elements:**
+Je kan audio en video properties nbinden om het makkelijker te maken om een UI hiervoor te maken.
+
+```html
+	<audio
+		{src}
+		bind:currentTime={time}
+		bind:duration
+		bind:paused
+		onended={() => {
+			time = 0
+		}}
+		></audio>
+```
+> Zo kan je bijvoorbeeld meerdere dingen binden voor een audio element
+
+Dit is alles wat je kan binden met een audio en video element:
+* `duration `— the total duration, in seconds
+* `buffered `— an array of `{start, end}` objects
+* `seekable `— ditto
+* `played `— ditto
+* `seeking `— boolean
+* `ended `— boolean
+* `readyState `— number between (and including) 0 and 4
+
+* `currentTime `— the current position of the playhead, in seconds
+* `playbackRate `— speed up or slow down (`1` is ‘normal’)
+* `paused `— this one should be self-explanatory
+* `volume `— a value between 0 and 1
+* `muted `— a boolean value where true is muted
+
+!! videos hebben ook een `videoWidth` en `videoHeight` die je kan binden
+
+**Dimensions:**
+Je kan ook de `clientWidth`, `clientheight`, `offsetWidth` en `offsetheight` meegeven aan de bindings:
+
+```html
+<script>
+	let width = $state();
+	let height = $state();
+	let size = $state(42);
+</script>
+
+<div bind:clientWidth={width} bind:clientHeight={height}>
+	<span style="font-size: {size}px" contenteditable>
+		edit this text
+	</span>
+
+	<span class="size">{width} x {height}px</span>
+</div>
+```
+> De `ResizeObserver` wordt dan automatisch geupdate door Svelte
+
+**This:**
