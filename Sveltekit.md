@@ -375,5 +375,118 @@ Je kan eventhandlers ook mee geven als een spread event handler in het component
 
 ### Bindings
 **Text inputs:**
+De data flow van Svelte is van boven naar beneden. Hierbij wordt bedoelt dat een parent properties kan zetten op een child component en niet andersom. 
+Soms wil je die regel verbreken.
+```html
+<script>
+	let name = $state('world');
+</script>
 
+<input bind:value={name} />
 
+<h1>Hello {name}!</h1> 
+```
+> Met `bind:` kan je dat veranderen. Dit maakt de attribute van de element interactive. Omdat de name variable een `$state` heeft kan het default woord 'world' veranderd worden, is dynamisch.
+
+**Numeric inputs:**
+```html
+<script>
+	let a = $state(1);
+	let b = $state(2);
+</script>
+
+<label>
+	<input type="number" bind:value={a} min="0" max="10" />
+	<input type="range" bind:value={a} min="0" max="10" />
+</label>
+
+<label>
+	<input type="number" bind:value={b} min="0" max="10" />
+	<input type="range" bind:value={b} min="0" max="10" />
+</label>
+
+<p>{a} + {b} = {a + b}</p>
+```
+> hierbij is nog een voorbeeld om bind: te gaan gebruiken. Dus `bind:` werkt als je een variable die reactive dus een `$state()` hebt waarmee je wilt interacten. Bijvoorbeeld met een input veld. Dus `bind:` heeft een variabelen in zig die moet reageren met het element waar het attribute in zit.
+
+**Checkbox inputs:**
+```html
+<script>
+	let yes = $state(false);
+</script>
+
+<input type="checkbox" bind:checked={yes} />
+```
+> Checkbox is een boolean en dat zit niet bij de value atttribute maar bij de checked attribute. Dus hier is de checked attribute dynamisch en moet worden gebind om met de yes met een $state(false) te interacten.
+
+**Select bindings:**
+```html
+	<select
+		bind:value={selected}
+		onchange={() => (answer = '')}
+	>
+```
+> bij de `selected` tag werkt de `bind:` ook bij value
+
+```html
+<p>
+	selected question {selected
+		? selected.id
+		: '[waiting...]'}
+</p>
+```
+> je kan met een event handler ook zo een if/else statement maken!!
+
+**Group inputs:**
+Als je meerdere radio boxes of checkboxes hebt als input dat kan je ook een bind:group maken.
+```html
+		<input
+			type="radio"
+			name="scoops"
+			value={number}
+			bind:group={scoops}
+		/>
+```
+> dus dit is een radio button die in een for each look zit die dezelfde variable moet krijgen als derest van de for each loop.
+
+```html
+{#if flavours.length === 0}
+	<p>Please select at least one flavour</p>
+{:else if flavours.length > scoops}
+	<p>Can't order more flavours than scoops!</p>
+{:else}
+	<p>
+		You ordered {scoops} {scoops === 1 ? 'scoop' : 'scoops'}
+		of {formatter.format(flavours)}
+	</p>
+{/if}
+```
+> dit is de output daarvan
+
+**Selected multiple:**
+```html
+{#each ['cookies and cream', 'mint choc chip', 'raspberry ripple'] as flavour}
+	<label>
+		<input
+			type="checkbox"
+			name="flavours"
+			value={flavour}
+			bind:group={flavours}
+		/>
+
+		{flavour}
+	</label>
+{/each}
+```
+> in plaats van meerdere checkboxes zo^^, kan je ook een select tag gebruiken:
+
+```html
+<select multiple bind:value={flavours}>
+	{#each ['cookies and cream', 'mint choc chip', 'raspberry ripple'] as flavour}
+		<option>{flavour}</option>
+	{/each}
+</select>
+```
+> Om meerdere dingen te kunnen kiezen kan je `<select multiple>` gebruiken. !! Hierbij moet je wel shift of ctrl gebruiken om meer te kunnen selecteren
+
+**Textarea inputs:**
