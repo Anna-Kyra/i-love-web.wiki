@@ -342,3 +342,38 @@ Je kan event handlers geven voor components zoals elke andere prop.
 />
 ```
 > Zo geef je het mee
+
+**Spreading events:**
+Je kan eventhandlers ook mee geven als een spread event handler in het component. 
+```html
+<script>
+	let props = $props();
+</script>
+
+<button {...props}>
+	Push
+</button>
+```
+> Dus dit is in het component en hier geeft niet alle info van de pagina in een props. Door het spreaden hoef je niet alles mee te geven.
+```html
+<script>
+	import BigRedButton from './BigRedButton.svelte';
+	import horn from './horn.mp3';
+
+	const audio = new Audio();
+	audio.src = horn;
+
+	function honk() {
+		audio.load();
+		audio.play();
+	}
+</script>
+
+<BigRedButton onclick={honk} />
+```
+> Dit zit in de app.svelte en hier wordt de functie meegegeven die in het component als $props wordt meegenomen. Dus de functie wordt in de app.svelte gedaan en omdat de props in de component gespread is hoef je bij dee let props niet aan te geven wat je meeneemt. Dus het gebruikt van {honk} wordt automatisch gedaan.
+
+### Bindings
+**Text inputs:**
+
+
